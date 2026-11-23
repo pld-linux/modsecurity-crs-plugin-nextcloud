@@ -6,12 +6,13 @@
 Summary:	OWASP CRS rule-exclusion plugin for Nextcloud
 Summary(pl.UTF-8):	Plugin OWASP CRS z wyjątkami reguł dla Nextclouda
 Name:		modsecurity-crs-plugin-nextcloud
-Version:	1.7.0
+Version:	1.8.0
 Release:	1
 License:	Apache v2.0
 Group:		Networking/Daemons/HTTP
 Source0:	https://github.com/coreruleset/%{plugin_name}/archive/v%{version}/%{plugin_name}-%{version}.tar.gz
-# Source0-md5:	542cfbc1405f406bc43d3ba1bb92a890
+# Source0-md5:	4cbc37d8950a276bbfbb20fb4276b99f
+Patch0:		crs-pipe-format.patch
 URL:		https://github.com/coreruleset/nextcloud-rule-exclusions-plugin
 %if %{with tests}
 # for modsec-rules-check and the CRS chain the plugin is parsed with
@@ -34,6 +35,7 @@ zmniejszający liczbę fałszywych alarmów CRS na instalacjach Nextclouda
 
 %prep
 %setup -q -n %{plugin_name}-%{version}
+%patch -P0 -p1
 
 %build
 %if %{with tests}
